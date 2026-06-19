@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Megajoules — the personal lab of Megan &amp; AJ</title>
+  <meta name="description" content="Megajoules.dev — a development playground running on stored energy. Frontend craft meets spatial data, shipped as small, charged experiments by Megan & AJ." />
+  <meta name="theme-color" content="#0B0A1F" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/hero.css" />
+  <link rel="stylesheet" href="./styles/panel.css" />
+  <link rel="stylesheet" href="./styles/sections.css" />
+
+  <!-- If JS is unavailable, reveal everything the intro would have animated. -->
+  <noscript>
+    <style>
+      .is-loading .hero__inner > * { opacity: 1 !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "gsap": "https://esm.sh/gsap@3.12.5"
+    }
+  }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Energy field: rendered by three.js, purely decorative -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- Shown only if WebGL is unavailable -->
+  <div class="webgl-fallback" hidden>
+    <p>Your browser can't render the energy core, but everything below still works.</p>
+  </div>
+
+  <!-- Discharge flash overlay -->
+  <div class="flash" aria-hidden="true"></div>
+
+  <header class="brand">
+    <a class="brand__mark" href="#main" aria-label="Megajoules home">
+      <span class="brand__bolt" aria-hidden="true">⚡</span>
+      <span class="brand__name">MJ</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-labelledby="wordmark">
+      <div class="hero__inner">
+        <div class="readout" role="status" aria-live="off">
+          <span class="readout__label">stored energy</span>
+          <span class="readout__figure">
+            <span class="readout__value" data-readout>0.000</span>
+            <span class="readout__unit">MJ</span>
+          </span>
+          <span class="readout__bar" aria-hidden="true"><span class="readout__fill" data-charge-fill></span></span>
+        </div>
+
+        <h1 class="wordmark" id="wordmark" aria-label="Megajoules">
+          <span class="wordmark__line" data-split>MEGA</span>
+          <span class="wordmark__line wordmark__line--accent" data-split>JOULES</span>
+        </h1>
+
+        <p class="hero__tagline">
+          The personal lab of <strong>Megan</strong> &amp; <strong>AJ</strong> —
+          frontend craft meets spatial data, shipped as small, charged experiments.
+        </p>
+
+        <p class="hero__hint" data-hint>
+          <span class="hero__hint-key">Hold anywhere</span> to charge the core
+        </p>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>scroll</span>
+        <span class="scroll-cue__line"></span>
+      </div>
+    </section>
+
+    <!-- ========================= FOR SCALE ========================= -->
+    <section class="section facts" aria-labelledby="facts-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">SI unit · symbol MJ</p>
+        <h2 class="section__title" id="facts-title">One megajoule, for scale</h2>
+        <p class="section__lead">
+          It's a real measure of energy — one million joules. Here's what a single
+          megajoule buys you in the physical world.
+        </p>
+      </div>
+
+      <ul class="facts__grid">
+        <li class="fact" data-reveal>
+          <span class="fact__index">01</span>
+          <span class="fact__value" data-count="0.278" data-decimals="3">0.278</span>
+          <span class="fact__unit">kilowatt-hours</span>
+          <p class="fact__note">A few focused hours of a laptop — roughly one productive afternoon.</p>
+        </li>
+        <li class="fact" data-reveal>
+          <span class="fact__index">02</span>
+          <span class="fact__value" data-count="239" data-decimals="0">239</span>
+          <span class="fact__unit">kilocalories</span>
+          <p class="fact__note">Food energy for a short, hard sprint — a little over two bananas.</p>
+        </li>
+        <li class="fact" data-reveal>
+          <span class="fact__index">03</span>
+          <span class="fact__value" data-count="161" data-decimals="0">161</span>
+          <span class="fact__unit">km/h</span>
+          <p class="fact__note">The speed at which a one-tonne car carries exactly this much kinetic energy.</p>
+        </li>
+        <li class="fact" data-reveal>
+          <span class="fact__index">04</span>
+          <span class="fact__value" data-count="102" data-decimals="0">102</span>
+          <span class="fact__unit">metres</span>
+          <p class="fact__note">How high one megajoule lifts a one-tonne mass, straight up against gravity.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =========================== TEAM =========================== -->
+    <section class="section team" aria-labelledby="team-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">2 contributors</p>
+        <h2 class="section__title" id="team-title">Two charges</h2>
+        <p class="section__lead">A small team with complementary potential. Together: a closed circuit.</p>
+      </div>
+
+      <div class="team__grid">
+        <article class="person" data-reveal>
+          <header class="person__head">
+            <span class="person__sym" aria-hidden="true">+</span>
+            <h3 class="person__name">Megan</h3>
+            <p class="person__role">Frontend</p>
+          </header>
+          <p class="person__bio">
+            Builds interfaces that feel inevitable — interaction, motion, and the
+            details most people only notice when they're missing.
+          </p>
+          <ul class="person__tags">
+            <li>React</li><li>TypeScript</li><li>Motion</li><li>Design systems</li>
+          </ul>
+          <a class="person__link" href="#" aria-label="Megan's résumé">Résumé <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="person" data-reveal>
+          <header class="person__head">
+            <span class="person__sym" aria-hidden="true">−</span>
+            <h3 class="person__name">AJ</h3>
+            <p class="person__role">Spatial &amp; dataviz</p>
+          </header>
+          <p class="person__bio">
+            Turns geography into something you can read at a glance — maps, models,
+            and large spatial datasets made legible.
+          </p>
+          <ul class="person__tags">
+            <li>GIS</li><li>Dataviz</li><li>WebGL maps</li><li>Python</li>
+          </ul>
+          <a class="person__link" href="#" aria-label="AJ's résumé">Résumé <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= EXPERIMENTS ======================= -->
+    <section class="section lab" aria-labelledby="lab-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">output</p>
+        <h2 class="section__title" id="lab-title">Discharges</h2>
+        <p class="section__lead">Small, charged experiments will land here. The capacitor's still filling.</p>
+      </div>
+
+      <ul class="lab__grid">
+        <li class="slot" data-reveal><span class="slot__tag">soon</span><span class="slot__id">EXP·001</span></li>
+        <li class="slot" data-reveal><span class="slot__tag">soon</span><span class="slot__id">EXP·002</span></li>
+        <li class="slot" data-reveal><span class="slot__tag">soon</span><span class="slot__id">EXP·003</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <span class="footer__brand">MEGAJOULES<span class="footer__dot">.dev</span></span>
+      <span class="footer__tag">Built on a full charge.</span>
+    </div>
+    <div class="footer__row footer__row--links">
+      <a href="#">GitHub</a>
+      <a href="#">Email</a>
+      <span class="footer__meta" data-year>© 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
